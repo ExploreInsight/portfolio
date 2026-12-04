@@ -6,10 +6,14 @@ import { profile } from "../content";
 // from server components, where the context-based default entry is not.
 const ARROWS = { up: ArrowUpRight, right: ArrowRight, down: ArrowDown, left: ArrowLeft } as const;
 
-export function Arrow({ direction = "up", size = 14 }: { direction?: "up" | "right" | "down" | "left"; size?: number }) {
+type Direction = keyof typeof ARROWS;
+
+// "up" is the diagonal arrow for links that leave the site; "right" is for
+// links that stay in it.
+export function Arrow({ direction = "up", size = 14 }: { direction?: Direction; size?: number }) {
   const Glyph = ARROWS[direction];
   return (
-    <span className="arrow" aria-hidden="true">
+    <span className={`arrow arrow--${direction}`} aria-hidden="true">
       <Glyph size={size} weight="bold" />
     </span>
   );

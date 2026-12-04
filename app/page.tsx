@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { MapPin } from "@phosphor-icons/react/ssr";
 import { Arrow, Tags } from "../components/site";
-import WorkSet from "../components/work-set";
-import { experience, openSource, profile, projects, skillGroups } from "../content";
+import Work from "../components/work";
+import { experience, openSource, profile, skillGroups } from "../content";
 import { siteUrl } from "../site-url";
 
 export const metadata: Metadata = {
@@ -37,10 +37,6 @@ const layers = [
   { symbol: "≡", name: "Data", detail: "PostgreSQL · MongoDB", className: "bottom" },
 ];
 
-// The five tiles in the work set. Everything else stays in the list under it,
-// so no project page loses its way in.
-const FEATURED = new Set(["chit-chat", "supperfastshop", "be2gether", "snapper", "ui-audit"]);
-
 export default function HomePage() {
   return (
     <main id="main">
@@ -55,7 +51,7 @@ export default function HomePage() {
               <a className="button primary" href="#work">Explore my work <Arrow direction="down" /></a>
               <Link className="button secondary" href="/resume">View résumé <Arrow /></Link>
             </div>
-            <p className="hero-location"><span aria-hidden="true">◎</span> {profile.location}</p>
+            <p className="hero-location"><MapPin size={15} weight="fill" aria-hidden="true" /> {profile.location}</p>
           </div>
           <figure className="stack-panel" aria-label="Full-stack technologies from interface to API and data">
             <div className="stack-header">
@@ -84,23 +80,7 @@ export default function HomePage() {
             </div>
             <a href={profile.github} className="text-link">All repositories <Arrow /></a>
           </div>
-          <WorkSet />
-
-          <div className="more-projects">
-            <h3>More projects</h3>
-            <ul>
-              {projects.filter((project) => !FEATURED.has(project.slug)).map((project) => (
-                <li key={project.slug}>
-                  <Link className="more-project-link" href={`/projects/${project.slug}`}>
-                    {project.icon && <Image src={project.icon} alt="" width={36} height={36} className="more-project-icon" />}
-                    <span className="more-project-text"><strong>{project.name}</strong><span>{project.summary}</span></span>
-                    <Arrow />
-                  </Link>
-                  {project.liveUrl && <a className="text-link" href={project.liveUrl} aria-label={`Open ${project.name} live app`}>Live app <Arrow /></a>}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Work />
         </section>
 
         <section className="section experience-section" id="experience" aria-labelledby="experience-title">

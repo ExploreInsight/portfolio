@@ -34,7 +34,7 @@
     <rect x="20" y="14" width="32" height="32" rx="8" fill="#3b82f6" fill-opacity="0.2" />
     <path d="M28 24h16c1.1 0 2 .9 2 2v6c0 1.1-.9 2-2 2h-4l-4 4v-4h-8c-1.1 0-2-.9-2-2v-6c0-1.1.9-2 2-2z" fill="#3b82f6" />
     <text x="64" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800" fill="#f8fafc">Chit Chat</text>
-    <text x="145" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#10b981">● REALTIME</text>
+    <text x="158" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#10b981">● REALTIME</text>
 
     <!-- Top Right Theme / Profile pills -->
     <rect x="850" y="14" width="100" height="32" rx="8" fill="#334155" />

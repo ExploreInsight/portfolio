@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: Props) {
       </header>
       {project.cover && (
         <div className={`detail-cover ${project.cover.theme}`}>
-          <Image src={project.cover.src} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} priority unoptimized />
+          <Image src={project.cover.src} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} preload unoptimized />
         </div>
       )}
       {project.icon && (
