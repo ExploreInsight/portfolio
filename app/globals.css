@@ -72,7 +72,7 @@ section[id] { scroll-margin-top: 1.75rem; }
   border: 1px solid var(--line);
   border-radius: 7px;
 }
-.arrow { display: inline-block; line-height: 1; transition: transform 180ms ease; }
+.arrow { display: inline-flex; align-items: center; justify-content: center; line-height: 1; vertical-align: -0.08em; transition: transform 180ms ease; }
 a:hover .arrow { transform: translateY(-2px); }
 
 .hero {
@@ -228,74 +228,7 @@ a:hover .arrow { transform: translateY(-2px); }
 .section-heading .text-link { margin-bottom: 4px; flex-shrink: 0; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.project-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: #fffefa;
-}
-.project-cover {
-  display: block;
-  position: relative;
-  height: auto;
-  aspect-ratio: 2.04;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-}
-.project-cover:focus-visible { outline-offset: -4px; z-index: 1; }
-.plum { background: radial-gradient(ellipse at 30% 15%, #b8acda, #7e709b); }
-.sand { background: radial-gradient(ellipse at 40% 15%, #e5d4a7, #cbb481); }
-.mint { background: radial-gradient(ellipse at 40% 15%, #c5d9cf, #91b1a6); }
-.rose { background: radial-gradient(ellipse at 40% 15%, #e5cec5, #bea398); }
-.screen {
-  position: absolute;
-  inset: 14% 8% 0;
-  overflow: hidden;
-  isolation: isolate;
-  border: 1px solid #322b4450;
-  border-bottom: 0;
-  border-radius: 9px 9px 0 0;
-  background: #211e2d;
-  box-shadow: 0 8px 28px #211a4452;
-  transition: transform 240ms ease;
-}
-.project-cover:hover .screen { transform: translateY(-3px); }
-.screen-bar {
-  position: relative;
-  z-index: 1;
-  height: 19px;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  padding-inline: 8px;
-  background: #22202c;
-  border-bottom: 1px solid #ffffff24;
-}
-.screen-bar > i { width: 4px; height: 4px; border-radius: 50%; background: #afa8bc; }
-.screen img { padding-top: 19px; object-fit: cover; object-position: center top; }
-.card-body { display: flex; flex: 1; flex-direction: column; padding: clamp(16px, 2.1vw, 25px); }
-.card-body h3 { margin-top: 5px; font-size: clamp(1.42rem, 2.6vw, 2.1rem); line-height: 1.13; letter-spacing: -0.05em; }
-.card-body h3 a { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.card-body h3 a:hover { color: var(--accent); }
-.card-body h3 .arrow {
-  display: grid;
-  place-items: center;
-  width: 29px;
-  height: 29px;
-  flex: 0 0 29px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--accent);
-  font-size: 0.98rem;
-  letter-spacing: 0;
-}
-.card-body > p:not(.eyebrow) { margin: 10px 0 16px; color: var(--muted); font-size: 0.94rem; line-height: 1.55; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.card-body .tags { margin-top: auto; }
-.card-live { margin-top: 15px; }
 .tags li {
   border: 1px solid #e1dde7;
   border-radius: 5px;
@@ -415,7 +348,6 @@ a:hover .arrow { transform: translateY(-2px); }
   .section-heading { margin-bottom: 20px; }
   .section-heading h2 { font-size: clamp(2.1rem, 6.8vw, 3.35rem); }
   .section-heading > .text-link { font-size: 0.74rem; }
-  .project-grid { gap: 12px; }
   .experience-grid { grid-template-columns: 1fr; }
   .experience-employer { padding: 22px; }
   .experience-list { padding: 0 22px; }
@@ -427,7 +359,7 @@ a:hover .arrow { transform: translateY(-2px); }
 @media (max-width: 500px) {
   .brand-name { display: none; }
   .nav .nav-resume { padding: 6px 8px; }
-  .project-grid, .more-projects ul, .skills-grid, .detail-content { grid-template-columns: minmax(0, 1fr); }
+  .more-projects ul, .skills-grid, .detail-content { grid-template-columns: minmax(0, 1fr); }
   .more-projects li:nth-last-child(2) { border-bottom: 0; }
   .section-heading { gap: 10px; }
   .hero-actions .button { gap: 8px; padding-inline: 11px; font-size: 0.83rem; }

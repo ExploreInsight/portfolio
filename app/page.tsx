@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow, Tags } from "../components/site";
+import WorkSet from "../components/work-set";
 import { experience, openSource, profile, projects, skillGroups } from "../content";
 import { siteUrl } from "../site-url";
 
@@ -35,6 +36,10 @@ const layers = [
   { symbol: "↔", name: "API", detail: "TypeScript · Node.js", className: "middle" },
   { symbol: "≡", name: "Data", detail: "PostgreSQL · MongoDB", className: "bottom" },
 ];
+
+// The five tiles in the work set. Everything else stays in the list under it,
+// so no project page loses its way in.
+const FEATURED = new Set(["chit-chat", "supperfastshop", "be2gether", "snapper", "ui-audit"]);
 
 export default function HomePage() {
   return (
@@ -79,30 +84,12 @@ export default function HomePage() {
             </div>
             <a href={profile.github} className="text-link">All repositories <Arrow /></a>
           </div>
-          <div className="project-grid">
-            {projects.map((project) => project.cover && (
-              <article className="project-card" key={project.slug}>
-                <Link className={`project-cover ${project.cover.theme}`} href={`/projects/${project.slug}`} aria-label={`View ${project.name} project`}>
-                  <div className="screen">
-                    <div className="screen-bar" aria-hidden="true"><i /><i /><i /></div>
-                    <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(max-width: 720px) 90vw, 45vw" unoptimized />
-                  </div>
-                </Link>
-                <div className="card-body">
-                  <p className="eyebrow card-category">{project.category}</p>
-                  <h3><Link href={`/projects/${project.slug}`}>{project.name} <Arrow /></Link></h3>
-                  <p>{project.summary}</p>
-                  <Tags items={project.stack.slice(0, 3)} />
-                  {project.liveUrl && <a className="text-link card-live" href={project.liveUrl} aria-label={`Open ${project.name} live app`}>Live app <Arrow /></a>}
-                </div>
-              </article>
-            ))}
-          </div>
+          <WorkSet />
 
           <div className="more-projects">
             <h3>More projects</h3>
             <ul>
-              {projects.filter((project) => !project.cover).map((project) => (
+              {projects.filter((project) => !FEATURED.has(project.slug)).map((project) => (
                 <li key={project.slug}>
                   <Link className="more-project-link" href={`/projects/${project.slug}`}>
                     {project.icon && <Image src={project.icon} alt="" width={36} height={36} className="more-project-icon" />}

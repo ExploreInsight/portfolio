@@ -1,8 +1,18 @@
 import Link from "next/link";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { profile } from "../content";
 
-export function Arrow({ direction = "up" }: { direction?: "up" | "right" | "down" | "left" }) {
-  return <span className="arrow" aria-hidden="true">{{ up: "↗", right: "→", down: "↓", left: "←" }[direction]}</span>;
+// One icon family for the whole site. Phosphor's SSR entry keeps these usable
+// from server components, where the context-based default entry is not.
+const ARROWS = { up: ArrowUpRight, right: ArrowRight, down: ArrowDown, left: ArrowLeft } as const;
+
+export function Arrow({ direction = "up", size = 14 }: { direction?: "up" | "right" | "down" | "left"; size?: number }) {
+  const Glyph = ARROWS[direction];
+  return (
+    <span className="arrow" aria-hidden="true">
+      <Glyph size={size} weight="bold" />
+    </span>
+  );
 }
 
 export function SiteHeader() {
